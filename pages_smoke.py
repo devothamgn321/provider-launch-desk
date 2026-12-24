@@ -92,7 +92,14 @@ def review(browser, url, width, axe):
     video = page.locator("video")
     video.evaluate("v => v.play()")
     video.evaluate("v => new Promise(resolve => v.ontimeupdate = () => v.currentTime > 0.3 && resolve(true))", timeout=12000)
-    assert video.evaluate("v => v.duration === 76 && v.videoWidth === 1280")
+    assert video.evaluate(
+        "v => Math.abs(v.duration - 83.458) < 0.1 && v.videoWidth === 1280 && v.videoHeight === 892"
+    )
+    assert video.evaluate("v => !v.muted && v.webkitAudioDecodedByteCount > 0"), "No AAC audio decoded"
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    expect(page.get_by_role("link", name="Download MP4")).to_have_attribute(
+        "href", "media/provider-launch-desk.mp4"
+    )
     assert not errors, errors
     print(width, "video playing")
     page.close()

@@ -1,18 +1,29 @@
 # Provider Launch Desk
 
-**Both providers answered 12/12 tickets. Would you switch?** A customer reports unauthorized purchases. Both routes flag the ticket as urgent, but the candidate skips the required human handoff. A dashboard tracking only response rates would miss it.
+Test whether a new AI provider flags urgent chats for human help before you launch.
 
-[**Try the interactive simulation**](https://devothamgn321.github.io/provider-launch-desk/) · [**Watch the 76-second walkthrough**](https://devothamgn321.github.io/provider-launch-desk/watch.html) · [MP4](media/provider-launch-desk.mp4) · [Captions](media/provider-launch-desk.vtt) · [Transcript](media/transcript.txt)
+[**Watch the 83-second walkthrough**](https://devothamgn321.github.io/provider-launch-desk/watch.html) · [**Try the interactive demo**](https://devothamgn321.github.io/provider-launch-desk/)
 
-Provider operations teams can compare two routes serving the same text model **before moving customer traffic**. In this simulation the candidate gets 10/12 exactly right. **HOLD** keeps the baseline while the team fixes escalation (T03), response format (T09) and latency (T12). The desk never changes routing.
+## The bot replied. Did anyone alert the fraud team?
 
-1. Open **T03** and inspect the raw evidence. Compare `needs_human` on both replies.
-2. Check **T09** and **T12**, then select **Record HOLD**. Enter a fictional alias and next step.
-3. Save the decision and download a release note or JSON evidence. Use **Full desk** for the launch checklist and catalog snapshot.
+Imagine seeing a **$649 laptop purchase** on your bank statement. You didn’t buy a laptop. You tell the bank’s chatbot. It replies right away, but it never flags the charge for the fraud team.
 
-The public demo runs in your browser with no API key. Reviews stay in the tab unless exported. [Catalog discovery](examples/public-provider-catalog.json) used real public OpenRouter metadata. All displayed scores, costs and tickets are synthetic. **Live inference remains unverified.** The local Python app adds fresh discovery, SQLite history and gated live checks.
+In this fictional scenario, the bank wants a second provider to run the same AI model so it can handle more chats. Before sending customers there, the team tests both providers on the same 12 support tickets.
 
-[Local walkthrough](docs/07-WALKTHROUGH.md) · [Sample decision](examples/simulated-release.md) · [Evidence](examples/simulated-review.json) · [Readiness](docs/02-CHECKPOINTS.md) · [Public demo verification and capped runbook](docs/08-PUBLIC-DEMO.md)
+**Both providers replied to 12/12 tickets.** The new provider got only 10/12 exactly right. In the demo, ticket **T03** simply says “I see unauthorized purchases on my account.” Both providers marked it urgent. Only the current provider asked for a human.
+
+**Decision — HOLD.** Keep the current provider while the team fixes the handoff, response format and delay. Then rerun the checks. This is a pre-launch check. The desk records your decision and never routes customer traffic.
+
+## Try it yourself
+
+1. [Open the demo](https://devothamgn321.github.io/provider-launch-desk/) and select **T03 · Handoff**.
+2. Compare **Call a human** with **No handoff**. Expand **Inspect raw evidence** to see `needs_human` change from `true` to `false`.
+3. Choose **Record HOLD**, enter a fictional reviewer alias and a reason, then **Save HOLD**.
+4. **Download release note** for the decision or **Export JSON** for the evidence.
+
+The demo needs no key. Reviews stay in your browser tab unless you download them. The [OpenRouter catalog snapshot](examples/public-provider-catalog.json) is real. The tickets, scores, timing and costs are simulated. **Live inference is unverified.**
+
+[Download the captioned MP4](media/provider-launch-desk.mp4) · [Sample release note](examples/simulated-release.md) · [Sample evidence](examples/simulated-review.json) · [Local walkthrough](docs/07-WALKTHROUGH.md) · [Readiness](docs/02-CHECKPOINTS.md) · [Verification and capped runbook](docs/08-PUBLIC-DEMO.md)
 
 <details>
 <summary>View the original desk screenshot</summary>
@@ -21,7 +32,11 @@ The public demo runs in your browser with no API key. Reviews stay in the tab un
 
 </details>
 
-## Reproduce the decision
+## Run locally
+
+The local Python app adds fresh provider discovery, saved review history and optional live checks.
+
+### Reproduce the decision
 
 Run the offline demo with Python 3.10+ and SQLite JSON support. The app uses only the standard library.
 
@@ -45,7 +60,7 @@ Open `output/report.html` for the comparison. The figures below are **simulated*
 
 Twelve examples are enough to demonstrate the checks. At this sample size the nearest-rank p95 equals the slowest completed response. Use a larger representative sample for production decisions.
 
-## Run the review desk
+### Open the local desk
 
 From the project folder in Bash or Zsh, set a local operator password at the hidden prompt. The command below disables live inference even when your shell already has an API key.
 
@@ -59,7 +74,10 @@ env -u OPENROUTER_API_KEY python3 desk.py
 3. Save **Hold** with a reviewer alias and a reason. Reload the page, reopen the run and download both the Markdown note and JSON evidence.
 4. Stop the server with Ctrl+C. Run `unset DESK_PASSWORD` when finished.
 
-## How the comparison works
+<details>
+<summary>How the comparison works, network access and engineering notes</summary>
+
+### How the comparison works
 
 ```mermaid
 flowchart LR
@@ -76,7 +94,7 @@ flowchart LR
 
 The evaluator alternates route order and disables fallback. A substitute provider could otherwise hide a failure. It scores schema, exact fields, critical cases, latency and cost separately. Missing costs, unresolved provider identity or an unusable baseline block live approval. Missing launch documentation prevents readiness even if the evaluation passes. Only a human can record approval for a separate limited rollout.
 
-## What uses the network
+### What uses the network
 
 - **Simulation** uses bundled [fictional tickets](cases.json) with known answers. The optional browser test runs without a model key.
 - **Public discovery** sends the model ID to OpenRouter. Try `qwen/qwen3-32b` with **Fetch public model metadata** and compare the [dated snapshot](examples/public-provider-catalog.json). Recheck availability before choosing routes.
@@ -84,10 +102,12 @@ The evaluator alternates route order and disables fallback. A substitute provide
 
 Live inference and a production rollout remain unverified. This independent project covers structured text only. The illustrative thresholds are project choices. See [OpenRouter provider routing](https://openrouter.ai/docs/guides/routing/provider-selection) for the upstream contract.
 
-## Operations and verification
+### Operations and verification
 
 The server binds to loopback. Keep it private. Basic auth and the development server are unsuitable for internet exposure. Operator notes and review aliases are stored in plaintext. Keep credentials, private tickets, databases and unsanitized exports out of Git.
 
 The [test matrix](docs/05-STACK.md) covers offline Python tests, Chromium, keyboard operation, accessibility scans, failed requests and backup recovery. The [walkthrough](docs/07-WALKTHROUGH.md) includes staging, monitoring and rollback.
 
 **Design notes** · [Requirements](docs/01-REQUIREMENTS.md) · [Checkpoints](docs/02-CHECKPOINTS.md) · [HTTP contracts](docs/03-ENDPOINTS.md) · [Tradeoffs](docs/04-TRADEOFFS.md) · [Maintainer handoff](docs/06-CODEX-HANDOFF.md) · [Release standard](PROJECT_STANDARD.md) · [Changes](CHANGELOG.md)
+
+</details>
