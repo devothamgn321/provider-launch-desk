@@ -1,16 +1,20 @@
 # Provider Launch Desk
 
-Check what a chatbot actually does before sending customers to a new service that runs it.
+**Test a new AI provider before sending it real customer traffic.** An AI can reply successfully and still skip a required action. Provider Launch Desk runs the same test cases on the current and proposed providers, shows what changed, and records the team’s decision.
 
 [**Watch the 83-second walkthrough**](https://devothamgn321.github.io/provider-launch-desk/watch.html) · [**Try the interactive demo**](https://devothamgn321.github.io/provider-launch-desk/)
 
-## The bot replied. Did it flag the fraud report?
+## Who needs it, and when?
 
-A bank expects more support chats than its current service can handle. It wants to add a second service to run the **same AI model** and share the workload. Before sending customers to the new service, it gives both services the same 12 fictional support tickets.
+For AI platform, integration, and QA teams **adding a provider for more capacity, testing a backup, or switching providers for lower cost or faster responses**. It fits workflows where a reply alone isn’t enough: a support bot must pass an urgent case to a person, or an intake tool must return data the next system can read.
 
-One ticket is a fraud report: **“I didn’t make this $649 purchase.”** Both services reply and mark it urgent. Only the current service also sends the signal to involve a human. In this test, that signal is what would send the case to the fraud team. A reply on its own doesn’t do that.
+## What it checks
 
-**HOLD = don’t send customers to the new service yet.** Keep the current service running, fix the missing handoff and the other issues the test found, then run the checks again. Provider Launch Desk shows what failed and records the decision. It doesn’t move traffic or contact the fraud team.
+- **Behavior:** Did both providers take the required action and return data in the expected format?
+- **Speed and cost:** Did each stay within the team’s limits?
+- **Launch decision:** If a critical check fails, keep the current provider while the team fixes the issue and retests. Save the reason and export the evidence. The tool never reroutes traffic.
+
+**Demo example:** A bank wants to handle more chats by adding a second service that runs the same AI model. Both providers reply to all 12 simulated tickets, but the new one doesn’t flag an unauthorized purchase for the fraud team. **HOLD: don’t send customers to the new provider yet.**
 
 ## Try it yourself
 
