@@ -226,7 +226,7 @@ def summarize(rows):
         "exact_rate": sum(x["exact"] for x in rows) / n,
         "critical_failures": sum(x["critical"] and not x["exact"] for x in rows),
         "p95_ms": percentile(complete_latencies, 0.95),
-        "mean_cost_usd": sum(attempted_cost) / n if len(attempted_cost) == n else None,
+        "mean_cost_usd": math.fsum(attempted_cost) / n if len(attempted_cost) == n else None,
         "cost_observations": len(attempted_cost),
         "failures": dict(Counter(x["reason"] for x in rows if not x["exact"])),
     }

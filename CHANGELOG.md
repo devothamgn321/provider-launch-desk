@@ -2,6 +2,7 @@
 
 ## 0.2.1 · Release review
 
+- Use accurate summation for reported costs so the stored example replays consistently across supported Python versions.
 - Documented the offline report, a comparison of the nine other matching cases in the UI and clearer critical handoff labels.
 - Excluded skipped calls from coverage. Reject duplicate request fields and non-finite numbers. Check both database tables during health probes. Release the active slot if the worker cannot start.
 - Added regression tests for the saved demo, worker failure, malformed input and review storage. Verified 31 tests on Python 3.12 and 3.13 and the local browser workflow. Expanded the CI configuration to cover Python 3.10–3.13.
