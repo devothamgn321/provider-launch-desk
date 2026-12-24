@@ -4,6 +4,8 @@
 
 Provider Launch Desk is a local Python app for teams comparing two providers that serve the same text model. It combines endpoint discovery, a repeatable test suite, a human review and exportable release notes. The app never changes routing.
 
+[🚀 Try the Interactive Demo](https://devothamgn321.github.io/provider-launch-desk/)
+
 [Try the walkthrough](docs/07-WALKTHROUGH.md) · [Read the sample decision](examples/simulated-release.md) · [Inspect the evidence](examples/simulated-review.json) · [Check release readiness](docs/02-CHECKPOINTS.md)
 
 ## Reproduce the decision
