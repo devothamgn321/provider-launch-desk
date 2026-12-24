@@ -3,8 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="robots" content="noindex,nofollow" />
-    <title>Provider Launch Desk</title>
+    <meta name="description" content="Interactive simulation of provider launch evaluation: compare quality, latency, cost and release readiness." />
+    <meta name="theme-color" content="#101418" />
+    <title>Provider Launch Desk — Interactive Demo</title>
     <style>
       :root {
         color-scheme: dark;
@@ -376,6 +377,18 @@
           width: 100%;
         }
       }
+    
+      a { color: var(--mint); text-underline-offset: 3px; }
+      .demo-banner { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; border:1px solid #47695e; background:#172b26; padding:14px 16px; border-radius:12px; margin-bottom:18px; }
+      .demo-banner strong { color:var(--mint); font-size:15px; }
+      .demo-banner p { color:var(--muted); margin:3px 0 0; font-size:14px; }
+      .demo-links { display:flex; align-items:center; flex-wrap:wrap; gap:14px; }
+      .hero-sub { max-width:700px; }
+      .sample-status { color:var(--muted); font-size:14px; margin:8px 0; }
+      .quick-link { display:inline-flex; align-items:center; min-height:44px; }
+      .demo-banner a { font-weight:700; white-space:nowrap; }
+      .footer { text-align:center; font-size:13px; color:var(--muted); padding:12px 0; }
+      @media (max-width: 790px) { .demo-banner { align-items:flex-start; } }
     </style>
   </head>
   <body>
@@ -383,13 +396,23 @@
       <header>
         <div class="kicker">
           <div class="tag mark">Provider operations</div>
-          <span class="subtle">Local workspace · Text inference</span>
+          <span class="subtle">v0.2.1 · Public demo</span>
         </div>
         <h1>Provider Launch Desk</h1>
-        <p class="muted">
+        <p class="muted hero-sub">
           Compare two provider routes, inspect failures and record the rollout decision.
         </p>
       </header>
+      <div class="demo-banner">
+        <div>
+          <strong>Simulation-only sandbox</strong>
+          <p>Explore the actual 12-ticket fixture suite. No sign-in, API keys, network inference or routing changes.</p>
+        </div>
+        <div class="demo-links">
+          <a href="#reporthead" class="quick-link">Explore the example</a>
+          <a href="https://github.com/devothamgn321/provider-launch-desk" target="_blank" rel="noopener noreferrer" class="quick-link">View source</a>
+        </div>
+      </div>
       <div class="layout">
         <div>
           <section class="panel" aria-labelledby="build">
@@ -401,7 +424,7 @@
                   <label
                     >Mode<select name="mode">
                       <option value="demo">Simulation</option>
-                      <option value="live">Live inference</option>
+                      <option value="live" disabled>Live inference (local app only)</option>
                     </select></label
                   >
                   <label
@@ -431,13 +454,13 @@
                   key for this run of up to 24 paid requests.</label
                 >
                 <p class="muted" id="access"></p>
-                <button type="button" id="catalog">Fetch public model metadata</button>
+                <button type="button" id="catalog">View captured provider catalog</button>
                 <div id="catalog_result" role="status"></div>
               </fieldset>
               <details>
                 <summary>Attach launch evidence</summary>
                 <p class="subtle">
-                  Stored locally and included in exports. Use role aliases and sanitized references. Omit
+                  Stored in this browser session and included in exports. Use role aliases and sanitized references. Omit
                   personal details and secrets.
                 </p>
                 <label
@@ -474,6 +497,7 @@
               </details>
               <div class="controls">
                 <button class="primary" id="run" type="submit">Run checks</button>
+                <button type="button" id="reset_demo">Reset demo</button>
               </div>
               <p id="action" role="status" aria-live="polite"></p>
             </form>
@@ -506,11 +530,14 @@
           <section class="panel">
             <h2>Operational status</h2>
             <button type="button" id="metrics_btn">Refresh counters</button>
-            <p id="metrics" class="muted" role="status">Counters are local to this process.</p>
+            <p id="metrics" class="muted" role="status">Counters reflect this browser session, not a server.</p>
           </section>
         </div>
       </div>
+      <footer class="footer">Built by Devothama Gundugurki Narasimhamurthy · <a href="https://github.com/devothamgn321/provider-launch-desk/tree/7c17c06c3c16923d906a118bf3140c63a7920659" target="_blank" rel="noopener noreferrer">Source revision 7c17c06</a> · Synthetic evidence only</footer>
     </main>
+    <script src="fixtures.js"></script>
+    <script src="demo-api.js"></script>
     <script>
       "use strict";
       const el = (id) => document.getElementById(id);
@@ -532,18 +559,7 @@
         x.className = e ? "fail" : "muted";
       };
       async function api(path, data) {
-        const opts =
-          data === undefined
-            ? {}
-            : {
-                method: "POST",
-                headers: { "Content-Type": "application/json", "X-Launch-Desk": "1" },
-                body: JSON.stringify(data),
-              };
-        const r = await fetch(path, opts);
-        const x = await r.json();
-        if (!r.ok) throw Error(x.error || "Request failed");
-        return x;
+        return DemoAPI.request(path, data);
       }
       function table(heading, rows, label) {
         let w = node("div", undefined, "table"),
@@ -918,7 +934,7 @@
           mode();
           el("access").textContent = liveEnabled
             ? "Server key configured. Live checks require approval."
-            : "Live checks disabled. Public discovery sends only the model ID to OpenRouter.";
+            : "Browser simulation. Provider discovery displays the dated bundled catalog; no request is sent.";
           if (!d.runs.length) h.append(node("p", "No saved runs.", "muted"));
           for (const r of d.runs) {
             const b = node(
@@ -944,6 +960,7 @@
       }
       function busy(value) {
         active = value;
+        el("reset_demo").disabled = value;
         mode();
         for (const b of el("history").querySelectorAll("button")) b.disabled = value;
       }
@@ -994,7 +1011,7 @@
       el("catalog").onclick = async () => {
         const epoch = ++catalogEpoch;
         el("catalog").disabled = true;
-        msg("catalog_result", "Fetching public metadata…");
+        msg("catalog_result", "Opening captured catalog…");
         try {
           const p = await api("/api/catalog", { model: form.elements.model.value }),
             o = el("catalog_result");
@@ -1015,7 +1032,7 @@
           o.append(
             node(
               "p",
-              p.model + " · " + p.retrieved_at + " · Snapshot only. Recheck before testing.",
+              p.model + " · " + p.retrieved_at + " · Captured public catalog. Not a live discovery request.",
               "subtle",
             ),
             table(
@@ -1052,8 +1069,30 @@
           msg("metrics", e.message, true);
         }
       };
+      function fillExample() {
+        const p = DEMO_DATA.sample.payload;
+        for (const [key,value] of Object.entries({...p, ...p.checklist})) {
+          if (key !== "checklist" && form.elements[key]) form.elements[key].value = value;
+        }
+      }
+      async function startExample() {
+        fillExample();
+        const data = await history();
+        const first = DemoAPI.list()[0];
+        if (first) { current = first.id; render(first); await history(); }
+      }
+      el("reset_demo").onclick = () => {
+        clearTimeout(timer);
+        DemoAPI.reset();
+        current = null;
+        busy(false);
+        msg("action", "Demo reset.");
+        el("catalog_result").replaceChildren();
+        startExample();
+      };
       mode();
-      history();
+      startExample();
     </script>
   </body>
 </html>
+
