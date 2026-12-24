@@ -1,18 +1,16 @@
 # Provider Launch Desk
 
-Test whether a new AI provider flags urgent chats for human help before you launch.
+Check what a chatbot actually does before sending customers to a new service that runs it.
 
 [**Watch the 83-second walkthrough**](https://devothamgn321.github.io/provider-launch-desk/watch.html) · [**Try the interactive demo**](https://devothamgn321.github.io/provider-launch-desk/)
 
-## The bot replied. Did anyone alert the fraud team?
+## The bot replied. Did it flag the fraud report?
 
-Imagine seeing a **$649 laptop purchase** on your bank statement. You didn’t buy a laptop. You tell the bank’s chatbot. It replies right away, but it never flags the charge for the fraud team.
+A bank expects more support chats than its current service can handle. It wants to add a second service to run the **same AI model** and share the workload. Before sending customers to the new service, it gives both services the same 12 fictional support tickets.
 
-In this fictional scenario, the bank wants a second provider to run the same AI model so it can handle more chats. Before sending customers there, the team tests both providers on the same 12 support tickets.
+One ticket is a fraud report: **“I didn’t make this $649 purchase.”** Both services reply and mark it urgent. Only the current service also sends the signal to involve a human. In this test, that signal is what would send the case to the fraud team. A reply on its own doesn’t do that.
 
-**Both providers replied to 12/12 tickets.** The new provider got only 10/12 exactly right. In the demo, ticket **T03** simply says “I see unauthorized purchases on my account.” Both providers marked it urgent. Only the current provider asked for a human.
-
-**Decision — HOLD.** Keep the current provider while the team fixes the handoff, response format and delay. Then rerun the checks. This is a pre-launch check. The desk records your decision and never routes customer traffic.
+**HOLD = don’t send customers to the new service yet.** Keep the current service running, fix the missing handoff and the other issues the test found, then run the checks again. Provider Launch Desk shows what failed and records the decision. It doesn’t move traffic or contact the fraud team.
 
 ## Try it yourself
 
