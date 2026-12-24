@@ -6,6 +6,9 @@ Provider Launch Desk is a local Python app for teams comparing two providers tha
 
 [🚀 Try the Interactive Demo](https://devothamgn321.github.io/provider-launch-desk/)
 
+<img width="1081" height="1032" alt="image" src="https://github.com/user-attachments/assets/f746007d-8582-4cfc-974a-de95eac60645" />
+
+
 [Try the walkthrough](docs/07-WALKTHROUGH.md) · [Read the sample decision](examples/simulated-release.md) · [Inspect the evidence](examples/simulated-review.json) · [Check release readiness](docs/02-CHECKPOINTS.md)
 
 ## Reproduce the decision
