@@ -1,15 +1,25 @@
 # Provider Launch Desk
 
-**Would you switch providers if both returned an answer every time?** In this demo, one of them flags an unauthorized purchase as urgent and then tells the system that nobody needs to help. The launch decision is **HOLD**.
+**Both providers answered 12/12 tickets. Would you switch?** A customer reports unauthorized purchases. Both routes flag the ticket as urgent, but the candidate skips the required human handoff. A dashboard tracking only response rates would miss it.
 
-Provider Launch Desk is a local Python app for teams comparing two providers that serve the same text model. It combines endpoint discovery, a repeatable test suite, a human review and exportable release notes. The app never changes routing.
+[**Try the interactive simulation**](https://devothamgn321.github.io/provider-launch-desk/) · [**Watch the 76-second walkthrough**](https://devothamgn321.github.io/provider-launch-desk/watch.html) · [MP4](media/provider-launch-desk.mp4) · [Captions](media/provider-launch-desk.vtt) · [Transcript](media/transcript.txt)
 
-[🚀 Try the Interactive Demo](https://devothamgn321.github.io/provider-launch-desk/)
+Provider operations teams can compare two routes serving the same text model **before moving customer traffic**. In this simulation the candidate gets 10/12 exactly right. **HOLD** keeps the baseline while the team fixes escalation (T03), response format (T09) and latency (T12). The desk never changes routing.
 
-<img width="1081" height="1032" alt="image" src="https://github.com/user-attachments/assets/f746007d-8582-4cfc-974a-de95eac60645" />
+1. Open **T03** and inspect the raw evidence. Compare `needs_human` on both replies.
+2. Check **T09** and **T12**, then select **Record HOLD**. Enter a fictional alias and next step.
+3. Save the decision and download a release note or JSON evidence. Use **Full desk** for the launch checklist and catalog snapshot.
 
+The public demo runs in your browser with no API key. Reviews stay in the tab unless exported. [Catalog discovery](examples/public-provider-catalog.json) used real public OpenRouter metadata. All displayed scores, costs and tickets are synthetic. **Live inference remains unverified.** The local Python app adds fresh discovery, SQLite history and gated live checks.
 
-[Try the walkthrough](docs/07-WALKTHROUGH.md) · [Read the sample decision](examples/simulated-release.md) · [Inspect the evidence](examples/simulated-review.json) · [Check release readiness](docs/02-CHECKPOINTS.md)
+[Local walkthrough](docs/07-WALKTHROUGH.md) · [Sample decision](examples/simulated-release.md) · [Evidence](examples/simulated-review.json) · [Readiness](docs/02-CHECKPOINTS.md) · [Public demo verification and capped runbook](docs/08-PUBLIC-DEMO.md)
+
+<details>
+<summary>View the original desk screenshot</summary>
+
+<img width="1081" height="1032" alt="Provider Launch Desk simulation and operator controls" src="https://github.com/user-attachments/assets/f746007d-8582-4cfc-974a-de95eac60645" />
+
+</details>
 
 ## Reproduce the decision
 

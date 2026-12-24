@@ -11,7 +11,8 @@ Run Python 3.10+ with SQLite JSON functions. The app, CLI demo and unit suite us
 | axe-core 4.10.3 | No violations in nine scans across initial, review and saved states in 0.2.1. The 0.2.0 run also checked the desktop catalog. No screen-reader audit or WCAG certification. |
 | Slow and failed operations | 600 ms delay on run endpoint with disabled submit, real HTTP 400 recovery, simulated catalog 502 and mock billing errors, missing runs table returned 503 on disposable restored DB. No wide-area load test. |
 | Public API | `--catalog` checked model qwen/qwen3-32b and the two selected slugs. Public listing only. Re-run separately if the listing changes. |
-| Pending | Python 3.10/3.11, native Mac, actual phones, Safari, Firefox, authenticated inference, staging alerts and production reliability. |
+| Remote builds | Check Python 3.10–3.13 in [Actions](https://github.com/devothamgn321/provider-launch-desk/actions/workflows/verify.yml) for the exact revision. See [Pages checks](08-PUBLIC-DEMO.md) for the browser simulation. |
+| Pending | Native Mac, actual phones, Safari, Firefox, authenticated inference, staging alerts and production reliability. |
 
 ### Reproduce
 
