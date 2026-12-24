@@ -1,0 +1,1059 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Provider Launch Desk</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #101418;
+        --panel: #191f25;
+        --border: #303b45;
+        --text: #eff6fa;
+        --muted: #b6c4ce;
+        --mint: #a8f0d2;
+        --amber: #f8d69c;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          15px/1.45 system-ui,
+          sans-serif;
+        color: var(--text);
+        background: var(--bg);
+      }
+      main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 30px 18px 64px;
+      }
+      header {
+        padding: 12px 0 26px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 20px;
+      }
+      h1 {
+        font-size: clamp(32px, 7vw, 56px);
+        line-height: 1.06;
+        letter-spacing: -0.047em;
+        margin: 7px 0 14px;
+      }
+      h2 {
+        font-size: 20px;
+        margin: 0 0 14px;
+      }
+      p {
+        margin: 8px 0;
+      }
+      .tag {
+        font-size: 11px;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        font-weight: 800;
+        color: var(--mint);
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr);
+        gap: 16px;
+        align-items: start;
+      }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        padding: 18px;
+        margin: 0 0 16px;
+        min-width: 0;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .warning {
+        color: var(--amber);
+      }
+      .fail {
+        color: #ffaeae;
+      }
+      fieldset {
+        margin: 0 0 13px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 12px;
+      }
+      legend {
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 13px;
+      }
+      label {
+        display: block;
+        margin: 9px 0;
+        color: var(--text);
+        font-weight: 600;
+      }
+      input:not([type="checkbox"]),
+      textarea,
+      select {
+        width: 100%;
+        margin-top: 5px;
+        padding: 9px;
+        color: var(--text);
+        background: #11171d;
+        border: 1px solid #51606d;
+        border-radius: 6px;
+        font: inherit;
+      }
+      button {
+        appearance: none;
+        border: 1px solid #536572;
+        border-radius: 7px;
+        background: #24313b;
+        color: #fff;
+        padding: 8px 12px;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button.primary {
+        background: var(--mint);
+        color: #062b23;
+        border-color: transparent;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: wait;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      select:focus-visible {
+        outline: 3px solid var(--mint);
+        outline-offset: 2px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px 12px;
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      .table {
+        overflow-x: auto;
+        margin: 12px 0;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: left;
+      }
+      td,
+      th {
+        padding: 8px;
+        border-bottom: 1px solid var(--border);
+        white-space: nowrap;
+      }
+      th {
+        font-weight: 650;
+      }
+      td small {
+        color: var(--muted);
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 6px;
+        background: #273a36;
+        color: var(--mint);
+        font-weight: 800;
+      }
+      .badge.warn {
+        background: #4f3e29;
+        color: var(--amber);
+      }
+      .list {
+        display: grid;
+        gap: 7px;
+        padding-left: 19px;
+      }
+      .rows button {
+        width: 100%;
+        text-align: left;
+        margin: 5px 0;
+        overflow-wrap: anywhere;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--mint);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 790px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        th,
+        td {
+          padding: 6px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto;
+        }
+      }
+      main {
+        max-width: 1260px;
+      }
+      header {
+        padding: 0 0 18px;
+      }
+      h1 {
+        font-size: clamp(32px, 5vw, 44px);
+      }
+      h3 {
+        font-size: 16px;
+        margin: 18px 0 8px;
+      }
+      fieldset,
+      .layout > div,
+      .grid > * {
+        min-width: 0;
+      }
+      main {
+        overflow-wrap: anywhere;
+      }
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      input:not([type="checkbox"]),
+      textarea,
+      select,
+      button {
+        border-color: #728595;
+        min-height: 44px;
+      }
+      textarea {
+        resize: vertical;
+      }
+      summary {
+        padding: 6px 0;
+        font-weight: 650;
+      }
+      :focus-visible,
+      #reporthead:focus {
+        outline: 3px solid var(--mint);
+        outline-offset: 3px;
+      }
+      .table:focus-visible {
+        outline-offset: -3px;
+      }
+      .table {
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        white-space: normal;
+        overflow-wrap: normal;
+      }
+      thead {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      tbody th {
+        font-weight: 500;
+      }
+      .list {
+        list-style: none;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 0;
+        font-size: 14px;
+      }
+      .kicker,
+      .meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .meta,
+      .subtle {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .kicker {
+        margin-bottom: 16px;
+      }
+      .mark {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .mark:before {
+        content: "";
+        width: 16px;
+        height: 16px;
+        background: linear-gradient(
+          90deg,
+          var(--mint) 22%,
+          transparent 22% 39%,
+          var(--mint) 39% 61%,
+          transparent 61% 78%,
+          var(--mint) 78%
+        );
+        transform: skew(-15deg);
+      }
+      .inset {
+        background: #10171c;
+        padding: 12px 14px;
+        border-radius: 9px;
+        margin: 12px 0;
+      }
+      .case {
+        border-top: 1px solid var(--border);
+        padding: 5px 0;
+      }
+      .case summary {
+        color: var(--text);
+      }
+      .case[open] summary {
+        color: var(--mint);
+      }
+      .case code {
+        display: block;
+        font:
+          13px/1.6 ui-monospace,
+          monospace;
+        white-space: pre-wrap;
+      }
+      .rows button[aria-current="true"] {
+        border-color: var(--mint);
+      }
+      #action:empty {
+        margin: 0;
+      }
+      .badge {
+        font-size: 14px;
+      }
+      @media (max-width: 790px) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        main {
+          padding: 18px 12px 44px;
+        }
+        .panel {
+          padding: 14px;
+        }
+        .grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .list {
+          grid-template-columns: 1fr;
+        }
+        td,
+        th {
+          font-size: 13px;
+          padding: 7px 4px;
+        }
+        input,
+        select,
+        textarea {
+          font-size: 16px !important;
+        }
+        .controls button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="kicker">
+          <div class="tag mark">Provider operations</div>
+          <span class="subtle">Local workspace · Text inference</span>
+        </div>
+        <h1>Provider Launch Desk</h1>
+        <p class="muted">
+          Compare two provider routes, inspect failures and record the rollout decision.
+        </p>
+      </header>
+      <div class="layout">
+        <div>
+          <section class="panel" aria-labelledby="build">
+            <h2 id="build">New launch review</h2>
+            <form id="launch">
+              <fieldset>
+                <legend>Release scope</legend>
+                <div class="grid">
+                  <label
+                    >Mode<select name="mode">
+                      <option value="demo">Simulation</option>
+                      <option value="live">Live inference</option>
+                    </select></label
+                  >
+                  <label
+                    >Release version<input name="version" value="0.2.1" required maxlength="24"
+                  /></label>
+                </div>
+                <label
+                  >Model ID<input required name="model" maxlength="100" value="demo/support-ticket-text"
+                /></label>
+                <div class="grid">
+                  <label
+                    >Baseline provider<input
+                      required
+                      name="baseline"
+                      maxlength="100"
+                      value="incumbent" /></label
+                  ><label
+                    >Candidate provider<input
+                      required
+                      name="candidate"
+                      maxlength="100"
+                      value="candidate"
+                  /></label>
+                </div>
+                <label id="cost_wrap" hidden
+                  ><input type="checkbox" name="accept_cost" /> I have approval and a dedicated capped
+                  key for this run of up to 24 paid requests.</label
+                >
+                <p class="muted" id="access"></p>
+                <button type="button" id="catalog">Fetch public model metadata</button>
+                <div id="catalog_result" role="status"></div>
+              </fieldset>
+              <details>
+                <summary>Attach launch evidence</summary>
+                <p class="subtle">
+                  Stored locally and included in exports. Use role aliases and sanitized references. Omit
+                  personal details and secrets.
+                </p>
+                <label
+                  >Scope + customer need<textarea name="scope" rows="2" maxlength="1000"></textarea>
+                </label>
+                <label
+                  >Provider coordination + owner<textarea
+                    name="provider_contact"
+                    rows="2"
+                    maxlength="1000"
+                  ></textarea>
+                </label>
+                <label
+                  >Pricing, quotas + rate limits<textarea
+                    name="pricing_quotas"
+                    rows="2"
+                    maxlength="1000"
+                  ></textarea>
+                </label>
+                <label
+                  >Developer docs + announcement readiness<textarea
+                    name="docs"
+                    rows="2"
+                    maxlength="1000"
+                  ></textarea>
+                </label>
+                <label
+                  >Migration, deprecation + rollback plan<textarea
+                    name="migration_rollback"
+                    rows="2"
+                    maxlength="1000"
+                  ></textarea>
+                </label>
+              </details>
+              <div class="controls">
+                <button class="primary" id="run" type="submit">Run checks</button>
+              </div>
+              <p id="action" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+          <section class="panel">
+            <h2>Run history</h2>
+            <div id="history" class="rows" aria-live="polite"></div>
+          </section>
+        </div>
+        <div>
+          <section class="panel" aria-labelledby="reporthead">
+            <h2 id="reporthead" tabindex="-1">Release decision</h2>
+            <div id="report">
+              <div class="inset">
+                <span class="tag">Simulation guide</span>
+                <h3>Would you switch providers?</h3>
+                <p>
+                  Run the 12 synthetic tickets against both routes. A response can pass the JSON schema
+                  and still miss an urgent escalation.
+                </p>
+              </div>
+              <ol>
+                <li>Run checks with the prefilled simulation.</li>
+                <li>Compare T03 against the expected handoff.</li>
+                <li>Save your review and export the release note.</li>
+              </ol>
+              <p class="muted">No traffic changes are made here.</p>
+            </div>
+          </section>
+          <section class="panel">
+            <h2>Operational status</h2>
+            <button type="button" id="metrics_btn">Refresh counters</button>
+            <p id="metrics" class="muted" role="status">Counters are local to this process.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+    <script>
+      "use strict";
+      const el = (id) => document.getElementById(id);
+      const form = el("launch");
+      let current = null,
+        timer = null,
+        active = false,
+        liveEnabled = false,
+        catalogEpoch = 0;
+      const node = (tag, txt, cl) => {
+        let x = document.createElement(tag);
+        if (txt !== undefined) x.textContent = txt;
+        if (cl) x.className = cl;
+        return x;
+      };
+      const msg = (id, s, e) => {
+        let x = el(id);
+        x.textContent = s;
+        x.className = e ? "fail" : "muted";
+      };
+      async function api(path, data) {
+        const opts =
+          data === undefined
+            ? {}
+            : {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "X-Launch-Desk": "1" },
+                body: JSON.stringify(data),
+              };
+        const r = await fetch(path, opts);
+        const x = await r.json();
+        if (!r.ok) throw Error(x.error || "Request failed");
+        return x;
+      }
+      function table(heading, rows, label) {
+        let w = node("div", undefined, "table"),
+          t = node("table"),
+          h = node("thead"),
+          b = node("tbody"),
+          tr = node("tr");
+        w.tabIndex = 0;
+        w.setAttribute("role", "region");
+        w.setAttribute("aria-label", label);
+        t.setAttribute("aria-label", label);
+        for (let a of heading) {
+          let th = node("th", a);
+          th.scope = "col";
+          tr.append(th);
+        }
+        h.append(tr);
+        for (let row of rows) {
+          let tr = node("tr");
+          let first = node("th", row[0]);
+          first.scope = "row";
+          tr.append(first);
+          for (let a of row.slice(1)) tr.append(node("td", String(a)));
+          b.append(tr);
+        }
+        t.append(h, b);
+        w.append(t);
+        return w;
+      }
+      function mode() {
+        const live = form.elements.mode.value === "live";
+        el("cost_wrap").hidden = !live || !liveEnabled;
+        el("run").disabled = active || (live && (!liveEnabled || !form.elements.accept_cost.checked));
+        el("run").textContent = active ? "Running checks…" : live ? "Run live checks" : "Run checks";
+      }
+      form.addEventListener("input", (e) => {
+        if (e.target !== form.elements.accept_cost) form.elements.accept_cost.checked = false;
+        if (e.target === form.elements.model) {
+          catalogEpoch++;
+          el("catalog").disabled = false;
+          if (el("catalog_result").textContent)
+            msg("catalog_result", "Model changed. Refresh the catalog for this model.");
+        }
+        mode();
+      });
+      form.elements.mode.addEventListener("change", mode);
+      const pct = (v) => (Number.isFinite(v) ? Math.round(v * 100) + "%" : "—");
+      const ms = (v) => (Number.isFinite(v) ? Math.round(v).toLocaleString() + " ms" : "—");
+      const usd = (v) => (Number.isFinite(v) ? "$" + v.toFixed(5) : "Unmeasured");
+      function download(name, text, type) {
+        let u = URL.createObjectURL(new Blob([text], { type })),
+          a = node("a");
+        a.href = u;
+        a.download = name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(u), 1000);
+      }
+      function releaseText(run) {
+        const r = run.result,
+          p = run.payload,
+          v = run.review;
+        const clean = (s) =>
+          String(s)
+            .replace(/\s+/g, " ")
+            .replace(/[\\\x60*_{}[\]()<>#!|]/g, "\\$&");
+        return [
+          "# Release note " + p.version,
+          "",
+          "- Run " + run.id + " · " + run.created,
+          "- Suite " + (r.suite?.id || "Legacy run"),
+          "- Model " + clean(p.model),
+          "- Baseline " + clean(p.baseline),
+          "- Candidate " + clean(p.candidate),
+          "- Evidence " +
+            (p.mode === "demo" ? "SIMULATION · synthetic data only" : "LIVE API SMOKE SAMPLE"),
+          "- Gate " + r.decision,
+          "- Operator review " +
+            (v ? v.decision + " · " + clean(v.reviewer) + " · " + v.recorded : "PENDING"),
+          v ? "- Rationale " + clean(v.reason) : "",
+          "",
+          "## Comparison",
+          ...["baseline", "candidate"].map((tag) => {
+            const a = r.summary[tag];
+            return (
+              "- " +
+              tag +
+              " · " +
+              a.attempts +
+              " attempts · " +
+              pct(a.exact_rate) +
+              " exact · " +
+              a.critical_failures +
+              " critical misses · p95 " +
+              ms(a.p95_ms) +
+              " · mean " +
+              usd(a.mean_cost_usd)
+            );
+          }),
+          "",
+          "## Gate checks",
+          ...Object.entries(r.checks).map(([k, v]) => "- " + (v ? "PASS · " : "FAIL · ") + k),
+          "",
+          "## Mismatches",
+          ...["baseline", "candidate"].flatMap((tag) =>
+            r.rows[tag]
+              .filter((x) => !x.exact)
+              .map(
+                (x) =>
+                  "- " +
+                  tag +
+                  " " +
+                  x.case +
+                  " · " +
+                  clean(x.reason) +
+                  (x.critical ? " (critical)" : ""),
+              ),
+          ),
+          "",
+          "## Launch evidence",
+          ...Object.entries(p.checklist).map(
+            ([k, v]) => "- " + k.replaceAll("_", " ") + " · " + (v ? clean(v) : "NOT RECORDED"),
+          ),
+          "",
+          "## Next action",
+          v?.decision === "CANARY"
+            ? "Confirm rollback owner and monitoring before a separate canary."
+            : "Keep the baseline. Resolve open checks and require human approval before a canary.",
+          "No production routing was modified.",
+          "",
+        ].join("\n");
+      }
+      function reviewPanel(run) {
+        const v = run.review,
+          box = node("div", undefined, "inset");
+        box.append(node("h3", v ? "Operator review · " + v.decision : "Record operator review"));
+        if (v) {
+          box.append(node("p", v.reviewer + " · " + v.recorded, "subtle"));
+          return box;
+        }
+        const f = node("form"),
+          select = node("select"),
+          alias = node("input"),
+          reason = node("textarea");
+        const eligible =
+          run.payload.mode === "live" &&
+          run.result.decision === "READY FOR HUMAN REVIEW" &&
+          run.result.checks["Route identity"];
+        select.add(new Option("Hold · keep baseline", "HOLD"));
+        if (eligible) select.add(new Option("Approve a separate canary", "CANARY"));
+        alias.maxLength = 64;
+        reason.maxLength = 1000;
+        reason.rows = 2;
+        for (const [name, field] of [
+          ["Decision", select],
+          ["Reviewer alias", alias],
+          ["Rationale and next step", reason],
+        ]) {
+          const label = node("label", name);
+          field.required = true;
+          label.append(field);
+          f.append(label);
+        }
+        const save = node("button", "Save review"),
+          status = node("p");
+        status.setAttribute("role", "alert");
+        f.append(
+          node(
+            "p",
+            "One decision per run. Use an alias and omit sensitive details. No traffic changes.",
+            "subtle",
+          ),
+          save,
+          status,
+        );
+        f.onsubmit = async (e) => {
+          e.preventDefault();
+          save.disabled = true;
+          try {
+            const data = await api("/api/runs/" + run.id + "/review", {
+              decision: select.value,
+              reviewer: alias.value,
+              reason: reason.value,
+            });
+            if (current === run.id) {
+              render(data);
+              el("reporthead").focus();
+              msg("action", "Review recorded.");
+            }
+            await history();
+          } catch (e) {
+            status.textContent = e.message;
+            save.disabled = false;
+          }
+        };
+        box.append(f);
+        return box;
+      }
+      function render(run) {
+        const o = el("report"),
+          p = run.payload;
+        o.replaceChildren();
+        o.append(
+          node(
+            "div",
+            p.mode === "demo" ? "Simulation · synthetic results only" : "Live API smoke test",
+            "tag",
+          ),
+          node("h3", p.model + " · " + p.version),
+          node("p", p.baseline + " → " + p.candidate),
+          node("p", run.id + " · " + run.created, "subtle"),
+        );
+        if (run.state !== "completed") {
+          o.append(
+            node("p", run.state === "running" ? "Running the locked suite…" : run.error || run.state),
+          );
+          return;
+        }
+        const r = run.result,
+          a = r.summary.baseline,
+          b = r.summary.candidate;
+        const banner = node("div", undefined, "inset");
+        banner.append(
+          node("span", r.decision, "badge " + (r.decision === "READY FOR HUMAN REVIEW" ? "" : "warn")),
+          node(
+            "p",
+            run.review
+              ? "Review · " + run.review.decision + " · " + run.review.reason
+              : r.decision === "HOLD"
+                ? "Keep the baseline. Inspect the failed checks before another review."
+                : "A human must verify all evidence before a canary.",
+          ),
+        );
+        o.append(
+          banner,
+          table(
+            ["Measure", "Baseline", "Candidate"],
+            [
+              ["Attempts", a.attempts, b.attempts],
+              ["Responses", pct(a.response_rate), pct(b.response_rate)],
+              ["Schema valid", pct(a.schema_rate), pct(b.schema_rate)],
+              ["Exact match", pct(a.exact_rate), pct(b.exact_rate)],
+              ["Critical misses", a.critical_failures, b.critical_failures],
+              ["p95 latency", ms(a.p95_ms), ms(b.p95_ms)],
+              ["Mean cost", usd(a.mean_cost_usd), usd(b.mean_cost_usd)],
+            ],
+            "Comparison",
+          ),
+        );
+        const ul = node("ul", undefined, "list");
+        for (const [k, v] of Object.entries(r.checks))
+          ul.append(node("li", (v ? "Pass · " : "Fail · ") + k, v ? "" : "fail"));
+        o.append(ul);
+        const policy = r.policy;
+        o.append(
+          node(
+            "p",
+            "Targets · " +
+              pct(policy.min_success) +
+              " responses, " +
+              pct(policy.min_exact) +
+              " exact, ≤" +
+              Math.round(policy.max_exact_drop * 100) +
+              " percentage points lost, zero critical misses, p95 ≤" +
+              ms(policy.max_p95_ms) +
+              " and ≤" +
+              ms(policy.max_p95_delta_ms) +
+              " slower, mean ≤" +
+              usd(policy.max_mean_cost_usd) +
+              ".",
+            "subtle",
+          ),
+        );
+        o.append(node("h3", "Case comparison"));
+        const passed = node("details"),
+          matches = [];
+        const outcome = (x) =>
+          x.reason === "wrong_fields:needs_human"
+            ? "Incorrect human handoff"
+            : x.reason === "schema_invalid"
+              ? "Invalid response format"
+              : x.reason.replaceAll("_", " ");
+        for (const a of r.rows.baseline) {
+          const b = r.rows.candidate.find((x) => x.case === a.case);
+          if (!b) continue;
+          if (a.exact && b.exact && b.latency_ms <= policy.max_p95_ms) {
+            matches.push([a.case, ms(a.latency_ms), ms(b.latency_ms)]);
+            continue;
+          }
+          const d = node("details", undefined, "case");
+          d.append(
+            node(
+              "summary",
+              a.case +
+                (a.critical ? " · Critical" : "") +
+                " · " +
+                (!b.exact
+                  ? outcome(b)
+                  : !a.exact
+                    ? "Baseline " + outcome(a)
+                    : "Slow response · " + ms(b.latency_ms)),
+            ),
+          );
+          if (r.suite?.tickets[a.case]) d.append(node("p", r.suite.tickets[a.case]));
+          d.append(node("code", "Expected  " + JSON.stringify(a.expected)));
+          for (const [label, x] of [
+            ["Baseline", a],
+            ["Candidate", b],
+          ]) {
+            d.append(
+              node(
+                "code",
+                label +
+                  " · " +
+                  x.reason +
+                  " · " +
+                  (x.status === "skipped" ? "skipped" : ms(x.latency_ms)) +
+                  "\n" +
+                  JSON.stringify(x.value),
+              ),
+            );
+          }
+          o.append(d);
+        }
+        if (!o.querySelector(".case"))
+          o.append(node("p", "All cases matched within the candidate latency target."));
+        if (matches.length) {
+          passed.append(
+            node("summary", "Other matching cases (" + matches.length + ")"),
+            table(["Case", "Baseline", "Candidate"], matches, "Response times for matching cases"),
+          );
+          o.append(passed);
+        }
+        if (r.missing_launch_evidence.length)
+          o.append(
+            node(
+              "p",
+              "Missing evidence · " +
+                r.missing_launch_evidence.map((x) => x.replaceAll("_", " ")).join(", "),
+              "warning",
+            ),
+          );
+        const notes = node("details");
+        notes.append(node("summary", "Launch evidence"));
+        for (const [key, val] of Object.entries(p.checklist))
+          notes.append(node("p", key.replaceAll("_", " ") + " · " + (val || "Not recorded"), "muted"));
+        o.append(notes, reviewPanel(run));
+        const controls = node("div", undefined, "controls");
+        for (const [label, fn] of [
+          [
+            "Download release note",
+            () =>
+              download("release-" + p.version + "-" + run.id + ".md", releaseText(run), "text/markdown"),
+          ],
+          [
+            "Download run evidence",
+            () => download("run-" + run.id + ".json", JSON.stringify(run, null, 2), "application/json"),
+          ],
+        ]) {
+          const b = node("button", label);
+          b.type = "button";
+          b.addEventListener("click", fn);
+          controls.append(b);
+        }
+        o.append(controls);
+      }
+      async function history() {
+        try {
+          const d = await api("/api/runs"),
+            h = el("history");
+          h.replaceChildren();
+          liveEnabled = d.live_enabled;
+          mode();
+          el("access").textContent = liveEnabled
+            ? "Server key configured. Live checks require approval."
+            : "Live checks disabled. Public discovery sends only the model ID to OpenRouter.";
+          if (!d.runs.length) h.append(node("p", "No saved runs.", "muted"));
+          for (const r of d.runs) {
+            const b = node(
+              "button",
+              r.version +
+                " · " +
+                r.model +
+                " · " +
+                r.mode +
+                " · " +
+                (r.review ? "Reviewed " + r.review : r.decision || r.state),
+            );
+            b.append(node("div", r.id + " · " + r.created.slice(0, 19) + " UTC", "subtle"));
+            b.type = "button";
+            b.disabled = active;
+            b.setAttribute("aria-current", String(r.id === current));
+            b.onclick = () => select(r.id);
+            h.append(b);
+          }
+        } catch (e) {
+          msg("history", e.message, true);
+        }
+      }
+      function busy(value) {
+        active = value;
+        mode();
+        for (const b of el("history").querySelectorAll("button")) b.disabled = value;
+      }
+      async function select(id) {
+        current = id;
+        clearTimeout(timer);
+        busy(true);
+        try {
+          const x = await api("/api/runs/" + id);
+          if (current !== id) return;
+          render(x);
+          if (x.state === "running") {
+            msg("action", "Checks running…");
+            timer = setTimeout(() => select(id), 1000);
+            return;
+          }
+          busy(false);
+          msg(
+            "action",
+            x.state === "completed" ? "Run " + id + " · " + x.result.decision : x.error,
+            x.state !== "completed",
+          );
+          el("reporthead").focus();
+          await history();
+        } catch (e) {
+          busy(false);
+          msg("action", e.message + " Check history before resubmitting.", true);
+          await history();
+        }
+      }
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (el("run").disabled) return;
+        busy(true);
+        msg("action", "Starting checks…");
+        const p = Object.fromEntries(new FormData(form));
+        p.accept_cost = form.elements.accept_cost.checked;
+        form.elements.accept_cost.checked = false;
+        try {
+          const r = await api("/api/runs", p);
+          await select(r.id);
+        } catch (e) {
+          msg("action", e.message, true);
+          busy(false);
+          await history();
+        }
+      });
+      el("catalog").onclick = async () => {
+        const epoch = ++catalogEpoch;
+        el("catalog").disabled = true;
+        msg("catalog_result", "Fetching public metadata…");
+        try {
+          const p = await api("/api/catalog", { model: form.elements.model.value }),
+            o = el("catalog_result");
+          if (epoch !== catalogEpoch) return;
+          o.replaceChildren();
+          if (!p.routes.length) {
+            o.append(node("p", "No provider routes returned."));
+            return;
+          }
+          const money = (x) =>
+            x == null ||
+            typeof x === "boolean" ||
+            !String(x).trim() ||
+            !Number.isFinite(Number(x)) ||
+            Number(x) < 0
+              ? "Unknown"
+              : "$" + (Number(x) * 1e6).toFixed(3);
+          o.append(
+            node(
+              "p",
+              p.model + " · " + p.retrieved_at + " · Snapshot only. Recheck before testing.",
+              "subtle",
+            ),
+            table(
+              ["Slug", "Prompt / 1M", "Output / 1M", "Structured outputs", "Context"],
+              p.routes.map((r) => [
+                r.slug || "Unknown",
+                money(r.prompt_usd_per_token),
+                money(r.completion_usd_per_token),
+                r.supported_parameters.includes("structured_outputs") ? "Listed" : "Unconfirmed",
+                r.context_tokens ?? "Unknown",
+              ]),
+              "Public endpoint metadata",
+            ),
+          );
+        } catch (e) {
+          if (epoch === catalogEpoch) msg("catalog_result", e.message, true);
+        } finally {
+          if (epoch === catalogEpoch) el("catalog").disabled = false;
+        }
+      };
+      el("metrics_btn").onclick = async () => {
+        try {
+          let x = await api("/api/metrics");
+          msg(
+            "metrics",
+            "HTTP responses: " +
+              Object.entries(x.responses)
+                .map(([k, v]) => k + " × " + v)
+                .join(", ") +
+              " · recent p95 " +
+              ms(x.recent_request_p95_ms),
+          );
+        } catch (e) {
+          msg("metrics", e.message, true);
+        }
+      };
+      mode();
+      history();
+    </script>
+  </body>
+</html>
