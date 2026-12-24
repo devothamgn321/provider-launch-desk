@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Watch the simulation · Provider Launch Desk</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; media-src 'self'; style-src 'unsafe-inline'; img-src data:"
+    />
+    <link rel="icon" href="data:," />
+    <style>
+      body {
+        margin: auto;
+        max-width: 1120px;
+        padding: 1em 4vw 3em;
+        background: #0d1319;
+        color: #eef6fd;
+        font: 17px/1.5 system-ui;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.3em;
+        margin: 0 0 1rem;
+      }
+      a {
+        color: #9feecd;
+        text-underline-offset: 4px;
+      }
+      h1 {
+        font-size: clamp(22px, 3vw, 36px);
+        margin: 0.3em 0;
+      }
+      p {
+        color: #b9cada;
+        margin: 0.4em 0 1em;
+      }
+      video {
+        display: block;
+        max-height: 70vh;
+        width: 100%;
+        background: #070c11;
+        border-radius: 10px;
+        aspect-ratio: 1280/892;
+        margin: 1rem 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="./">← Try the simulation</a
+        ><a href="https://github.com/devothamgn321/provider-launch-desk">Source</a>
+      </nav>
+      <h1>Both routes answered. Would you switch?</h1>
+      <p>Provider Launch Desk · 76-second simulation with narration and open captions</p>
+      <video
+        controls
+        playsinline
+        preload="metadata"
+        aria-label="Provider Launch Desk simulated review"
+        src="media/provider-launch-desk.mp4"
+      ></video>
+      <nav>
+        <a href="media/provider-launch-desk.mp4" download>Download MP4</a
+        ><a href="media/provider-launch-desk.vtt" download>Captions (VTT)</a
+        ><a href="media/transcript.txt">Read transcript</a>
+      </nav>
+    </main>
+  </body>
+</html>

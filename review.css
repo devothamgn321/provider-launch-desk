@@ -1,0 +1,403 @@
+/* Compact pre-launch view. The full desk shares the same in-tab run. */
+body {
+  background: #0d1319;
+}
+main {
+  max-width: 1180px;
+  padding: 0 26px 28px;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 18px 0;
+}
+header h1 {
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+header nav,
+.row-actions,
+.brand {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+header nav a,
+.row-actions a {
+  font-weight: 600;
+  text-decoration: none;
+  color: #bee6ff;
+}
+header nav a:hover,
+.row-actions a:hover {
+  text-decoration: underline;
+}
+header nav button {
+  padding: 6px 14px;
+  background: transparent;
+}
+#brief {
+  font-size: 17px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+#brief .tag,
+.brand .tag {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+#brief h2 {
+  font-size: clamp(26px, 3vw, 38px);
+  margin: 6px 0;
+  letter-spacing: -0.04em;
+  line-height: 1.13;
+}
+#brief h3 {
+  font-size: 23px;
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+  line-height: 1.2;
+}
+#brief .muted {
+  color: #b1c1ce;
+}
+#brief .intro {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  margin: 25px 0 19px;
+  flex-wrap: wrap;
+}
+#brief .intro p {
+  margin: 2px 0;
+}
+#brief .hold {
+  color: #ffdc99;
+  background: #30281c;
+  border: 1px solid #685333;
+  border-radius: 12px;
+  padding: 12px 22px;
+  line-height: 1.2;
+}
+#brief .hold b {
+  font-size: 25px;
+  display: block;
+  margin-bottom: 3px;
+}
+#brief .hold small {
+  font-size: 15px;
+}
+#brief .focus-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 18px;
+}
+#brief .pane {
+  background: #161f28;
+  border-radius: 14px;
+  border: 1px solid #35434e;
+  overflow: hidden;
+  min-width: 0;
+}
+#brief .padded {
+  padding: 22px 24px;
+}
+#brief .metric {
+  display: grid;
+  grid-template-columns: 1.32fr 0.92fr 1fr;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #2e3b46;
+  padding: 14px 0;
+}
+#brief .metric:last-child {
+  border: 0;
+  padding-bottom: 0;
+}
+#brief .metric b {
+  font-weight: 600;
+}
+#brief .metric small {
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  color: #c1d1df;
+}
+#brief .fail {
+  color: #ffb5a9;
+}
+#brief .ok {
+  color: var(--mint);
+}
+#brief .chips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+#brief .chips button {
+  padding: 14px 8px;
+  background: #111920;
+  color: #b9cbd8;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 2px solid #3d505f;
+}
+#brief .chips button[aria-pressed="true"] {
+  background: #203730;
+  color: var(--mint);
+  border-color: var(--mint);
+}
+#brief .chips button:focus-visible {
+  outline-offset: -4px;
+}
+#brief button:hover {
+  filter: brightness(1.2);
+}
+#brief blockquote {
+  border-left: 3px solid #729dc7;
+  padding: 1px 0 1px 14px;
+  margin: 16px 0;
+  font-size: 18px;
+}
+#brief .answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0;
+}
+#brief .answers > div {
+  padding: 14px;
+  border: 1px solid #3b505b;
+  border-radius: 9px;
+  background: #101820;
+}
+#brief .answers b {
+  display: block;
+  font-size: 19px;
+  margin-top: 5px;
+}
+#brief .answers small {
+  display: block;
+  font-size: 14px;
+  color: #b6c4ce;
+}
+#brief .answers span {
+  font-size: 15px;
+}
+#brief .next {
+  margin: 18px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+#brief .next p {
+  margin: 0;
+}
+#brief .next button,
+#brief .row-actions button {
+  padding: 10px 18px;
+}
+#brief .inset {
+  margin: 0;
+  padding: 20px 24px;
+  background: #161f28;
+}
+#brief label {
+  font-size: 15px;
+}
+#brief textarea {
+  min-height: 66px;
+}
+#brief .subtle {
+  font-size: 14px;
+}
+#brief .inset button {
+  background: var(--mint);
+  color: #082822;
+}
+#brief .inset p:empty {
+  margin: 0;
+}
+#brief .saved {
+  font-size: 19px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#brief .rail {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 14px 0;
+  font-size: 14px;
+  color: #afc1ce;
+}
+#brief .rail button {
+  font-size: 15px;
+  background: transparent;
+  border: none;
+  text-decoration: underline;
+  color: var(--mint);
+}
+#brief .rail p {
+  margin: 0;
+}
+#brief .receipt {
+  font-size: 15px;
+  color: var(--mint);
+}
+#brief .receipt:empty {
+  margin: 0;
+}
+#brief .pill {
+  color: #ffd79e;
+  font-weight: 700;
+  margin-bottom: 10px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+#brief .steps {
+  padding-left: 20px;
+}
+#brief .steps li {
+  margin: 13px 0;
+}
+#brief .evidence {
+  font-family: ui-monospace, monospace;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#brief:focus,
+#brief h2:focus {
+  outline: none;
+}
+#full {
+  margin-top: 20px;
+}
+.footer {
+  margin-top: 15px;
+}
+@media (max-width: 850px) {
+  #brief .focus-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #brief .score {
+    order: 2;
+  }
+  #brief .hold {
+    padding: 9px 14px;
+  }
+  #brief .hold b {
+    display: inline;
+    margin-right: 10px;
+    font-size: 18px;
+  }
+  #brief .intro {
+    margin-top: 16px;
+  }
+  main {
+    padding: 0 14px 26px;
+  }
+  header {
+    gap: 8px;
+    padding: 14px 0;
+  }
+  .brand,
+  header nav {
+    gap: 10px;
+  }
+  header nav {
+    font-size: 14px;
+  }
+  #brief .padded,
+  #brief .inset {
+    padding: 16px;
+  }
+  #brief .intro p,
+  #brief blockquote,
+  #brief {
+    font-size: 16px;
+  }
+  #brief .metric {
+    font-size: 15px;
+    grid-template-columns: 1.15fr 0.85fr 1fr;
+  }
+  #brief .answers b {
+    font-size: 16px;
+  }
+  #brief .answers > div {
+    padding: 9px;
+  }
+  #brief .next button {
+    width: 100%;
+  }
+  #brief .chips button {
+    font-size: 15px;
+  }
+  #brief .metric small {
+    font-size: 13px;
+  }
+}
+@media (max-width: 390px) {
+  #brief .metric {
+    font-size: 13px;
+    gap: 4px;
+  }
+  #brief .padded {
+    padding: 12px;
+  }
+  #brief .answers span {
+    font-size: 13px;
+  }
+  #brief .evidence {
+    font-size: 12px;
+  }
+}
+#brief .metric b,
+#brief .metric small,
+#brief .metric span,
+.row-actions button,
+#brief .receipt {
+  overflow-wrap: anywhere;
+}
+#brief .answers > div {
+  min-width: 0;
+}
+#brief .answers {
+  overflow-wrap: anywhere;
+}
+#brief .inset {
+  border: 0;
+}
+#brief .metric:hover {
+  background: #20313e;
+}
+#brief .answers > div:hover {
+  border-color: #91c8f5;
+}
+#brief .chips button:hover {
+  color: white;
+}
+#brief .case code {
+  white-space: pre-wrap;
+}
+@media (max-width: 360px) {
+  #brief .metric small {
+    font-size: 12px;
+  }
+  #brief .chips button {
+    padding: 10px 1px;
+    font-size: 13px;
+  }
+}

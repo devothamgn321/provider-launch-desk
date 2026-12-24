@@ -390,22 +390,25 @@
       .footer { text-align:center; font-size:13px; color:var(--muted); padding:12px 0; }
       @media (max-width: 790px) { .demo-banner { align-items:flex-start; } }
     </style>
+  <link rel="stylesheet" href="review.css">
+    <link rel="icon" href="data:,">
+    <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   </head>
   <body>
     <main>
       <header>
-        <div class="kicker">
-          <div class="tag mark">Provider operations</div>
-          <span class="subtle">v0.2.1 · Public demo</span>
-        </div>
-        <h1>Provider Launch Desk</h1>
-        <p class="muted hero-sub">
-          Compare two provider routes, inspect failures and record the rollout decision.
-        </p>
+        <div class="brand"><h1 class="mark">Provider Launch Desk</h1><span class="tag">Simulation</span></div>
+        <nav aria-label="Demo navigation">
+          <a href="watch.html">Watch demo</a>
+          <a href="https://github.com/devothamgn321/provider-launch-desk">Source</a>
+          <button id="switch-view" type="button" aria-controls="full" aria-expanded="false">Full desk</button>
+        </nav>
       </header>
+      <section aria-label="Quick review" id="brief" tabindex="-1"></section>
+      <div id="full" hidden>
       <div class="demo-banner">
         <div>
-          <strong>Simulation-only sandbox</strong>
+          <strong>Simulation only · Results stay in this tab</strong>
           <p>Explore the actual 12-ticket fixture suite. No sign-in, API keys, network inference or routing changes.</p>
         </div>
         <div class="demo-links">
@@ -534,7 +537,8 @@
           </section>
         </div>
       </div>
-      <footer class="footer">Built by Devothama Gundugurki Narasimhamurthy · <a href="https://github.com/devothamgn321/provider-launch-desk/tree/7c17c06c3c16923d906a118bf3140c63a7920659" target="_blank" rel="noopener noreferrer">Source revision 7c17c06</a> · Synthetic evidence only</footer>
+      </div>
+      <footer class="footer">Built by Devothama Gundugurki Narasimhamurthy · <a href="https://github.com/devothamgn321/provider-launch-desk/tree/7c17c06c3c16923d906a118bf3140c63a7920659" target="_blank" rel="noopener noreferrer">Fixture source 7c17c06</a> · Synthetic evidence only</footer>
     </main>
     <script src="fixtures.js"></script>
     <script src="demo-api.js"></script>
@@ -691,7 +695,7 @@
           "",
         ].join("\n");
       }
-      function reviewPanel(run) {
+      function reviewPanel(run, quick=false) {
         const v = run.review,
           box = node("div", undefined, "inset");
         box.append(node("h3", v ? "Operator review · " + v.decision : "Record operator review"));
@@ -722,7 +726,7 @@
           label.append(field);
           f.append(label);
         }
-        const save = node("button", "Save review"),
+        const save = node("button", quick ? "Save HOLD" : "Save review"),
           status = node("p");
         status.setAttribute("role", "alert");
         f.append(
@@ -745,7 +749,7 @@
             });
             if (current === run.id) {
               render(data);
-              el("reporthead").focus();
+              if (quick) brief.querySelector("h2").focus(); else el("reporthead").focus();
               msg("action", "Review recorded.");
             }
             await history();
@@ -758,6 +762,7 @@
         return box;
       }
       function render(run) {
+        guide(run);
         const o = el("report"),
           p = run.payload;
         o.replaceChildren();
@@ -798,9 +803,9 @@
             ["Measure", "Baseline", "Candidate"],
             [
               ["Attempts", a.attempts, b.attempts],
-              ["Responses", pct(a.response_rate), pct(b.response_rate)],
+              ["Responses", ...["baseline","candidate"].map(k=>r.rows[k].filter(x=>x.status==="response").length+"/"+r.rows[k].length)],
               ["Schema valid", pct(a.schema_rate), pct(b.schema_rate)],
-              ["Exact match", pct(a.exact_rate), pct(b.exact_rate)],
+              ["Exact match", ...["baseline","candidate"].map(k=>r.rows[k].filter(x=>x.exact).length+"/"+r.rows[k].length)],
               ["Critical misses", a.critical_failures, b.critical_failures],
               ["p95 latency", ms(a.p95_ms), ms(b.p95_ms)],
               ["Mean cost", usd(a.mean_cost_usd), usd(b.mean_cost_usd)],
@@ -1084,12 +1089,16 @@
       el("reset_demo").onclick = () => {
         clearTimeout(timer);
         DemoAPI.reset();
+        step="T03";
         current = null;
         busy(false);
         msg("action", "Demo reset.");
         el("catalog_result").replaceChildren();
         startExample();
       };
+    </script>
+    <script src="review.js"></script>
+    <script>
       mode();
       startExample();
     </script>
