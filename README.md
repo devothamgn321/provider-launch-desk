@@ -34,6 +34,23 @@ The demo needs no key. Reviews stay in your browser tab unless you download them
 
 </details>
 
+## Technical overview
+
+| Layer | Stack and responsibility |
+|---|---|
+| Local app | **Python 3.10+ standard library**, with `ThreadingHTTPServer`, a background evaluation thread, and a plain HTML/CSS/JavaScript UI. No application package dependencies. The server binds to loopback for one local operator. |
+| Evaluation | [`launch_gate.py`](launch_gate.py) compares the same labeled cases across two routes. It checks JSON shape, exact field values, critical misses, response rate, nearest-rank p95 latency, and reported cost. One critical miss means HOLD. A passing live evaluation is eligible for human review, not automatic rollout. |
+| Provider integration | [`desk.py`](desk.py) reads the public OpenRouter model-endpoint catalog. Optional live checks call Chat Completions from the local server with a server-side key, one explicitly selected provider per request, and fallback disabled. |
+| State and exports | **SQLite in WAL mode** stores run results and reviewer decisions. The browser exports a Markdown release note and JSON evidence for the same run ID. A restart marks unfinished runs interrupted instead of resending them. |
+| Public demo | **GitHub Pages** serves a static JavaScript simulation using bundled fixtures and tab session storage. It does not run the Python server, call a model, or store reviews on a backend. |
+| Verification | **`unittest` + GitHub Actions** run the offline suite and CLI demo on Python 3.10–3.13. **Playwright/Chromium and axe-core** are separate browser QA tools, not app dependencies. |
+
+**Request flow:** Submit the model and two providers → create a run via `POST /api/runs` → poll `GET /api/runs/{id}` → review case-by-case results → record one decision via `POST /api/runs/{id}/review` → export the evidence. See the [API contract](docs/03-ENDPOINTS.md) for auth, catalog, metrics, errors, and limits.
+
+**Documentation:** [Requirements](docs/01-REQUIREMENTS.md) · [Checkpoints](docs/02-CHECKPOINTS.md) · [API contracts](docs/03-ENDPOINTS.md) · [Tradeoffs](docs/04-TRADEOFFS.md) · [Stack and test matrix](docs/05-STACK.md) · [Maintainer handoff](docs/06-CODEX-HANDOFF.md) · [Walkthrough and recovery](docs/07-WALKTHROUGH.md) · [Public demo and live-test runbook](docs/08-PUBLIC-DEMO.md)
+
+**Verification boundary:** The offline evaluation, browser simulation, and public catalog discovery have been tested. Authenticated live inference, a production rollout, and a real fraud-team integration have not. The project tests structured text only.
+
 ## Run locally
 
 The local Python app adds fresh provider discovery, saved review history and optional live checks.
